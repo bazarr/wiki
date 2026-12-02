@@ -75,6 +75,12 @@ NAMESUBLANG=ai
 
 You can run the ASR container on your Windows PC. This is especially useful if its your only way to get access to a powerful GPU. Follow [these instructions](https://docs.docker.com/desktop/wsl/) for more information.
 
+## Other compatible servers
+
+### wavo
+
+[wavo](https://github.com/vladkens/wavo) speaks the same API as whisper-asr-webservice. It runs Parakeet and Whisper models on Intel and AMD GPUs through Vulkan, or on the CPU, so it fits mini PCs and NAS boxes without an NVIDIA card. It only transcribes: keep the audio's own language in your language profile, as translation to English is not supported. See [its setup for Bazarr](https://github.com/vladkens/wavo#-subtitles-with-bazarr).
+
 ## Bazarr Configuration
 
 Change the endpoint to the server you are hosting the Whisper container on (127.0.0.1 if on the same machine), and adjust the timeout if you find it keeps timing out on long movies or TV shows. **The endpoint must start with http://**
