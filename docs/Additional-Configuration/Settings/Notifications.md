@@ -19,7 +19,7 @@ Available channels include:
 
 ## Configuration
 
-For detailed configuration instructions for your specific notification service, refer to the [Apprise Wiki](https://github.com/caronc/apprise/wiki).
+To build the notification URL for your service, use the [Apprise URL Builder](https://appriseit.com/url-builder/). The [Apprise Wiki](https://github.com/caronc/apprise/wiki) has detailed instructions for each service.
 
 Advanced usage patterns are covered in the [Custom Notifications guide](../Custom-Notifications.md).
 

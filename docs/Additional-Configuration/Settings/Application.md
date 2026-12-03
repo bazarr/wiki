@@ -68,6 +68,13 @@ Username required for Basic Authentication or Forms Login. OIDC uses the identit
 
 Password required for Basic Authentication or Forms Login. Local password login is disabled while OIDC is selected.
 
+**Allow Iframe Embedding**
+
+Shown for Basic Authentication and Forms Login. Keeps login working when Bazarr is embedded in another site, such as Home Assistant or Organizr. Only takes effect over HTTPS.
+
+!!! caution
+    Leave disabled unless you need embedding. Enabling it weakens protection against cross-site request forgery.
+
 **API Key**
 
 Unique API key for programmatic access to Bazarr's REST API.
@@ -94,6 +101,8 @@ Allow third-party applications to make cross-origin requests to Bazarr.
 - **Default**: Based on system CPU cores
 
 Number of concurrent jobs allowed in the jobs manager. Bazarr will process multiple operations simultaneously up to this limit.
+
+Subtitle synchronizations (automatic or manual) also count toward this limit.
 
 !!! note
     **Tuning Guide**
@@ -189,8 +198,11 @@ Controls whether the "LIVE" badge appears while Bazarr is connected to Sonarr or
 - **Show Live Badge When SignalR is Connected**: Show `LIVE` while the live feed is connected.
 - **Don't Show Live Badge When SignalR is Connected**: Hide `LIVE` while the feed is connected.
 
-!!! note
-    `DOWN` (feed unreachable) and `OFF` (real-time updates disabled with `--no-signalr` or `NO_SIGNALR=true`) are always shown, regardless of this setting. `NO_SIGNALR` and the `OFF` badge are upcoming features and are not in released builds yet.
+The `DOWN` badge (connection lost) and the `OFF` badge (real-time updates disabled with `--no-signalr` or `NO_SIGNALR=true`) are always shown, regardless of this setting, so the two states stay distinguishable.
+
+**Guided Setup**
+
+Replay the guided tour that walks through connecting Sonarr and Radarr, choosing subtitle languages and providers, and applying a language profile to your library. Click **Restart guided setup** to start it.
 
 ---
 

@@ -32,6 +32,13 @@ File extension used for hearing-impaired subtitles:
 !!! example
     With `.sdh` selected, HI English subtitles save as `movie.en.sdh.srt`
 
+**Save Subtitles With M.49 Region Language Tags**
+
+Write subtitles with UN M.49 region tags where one is mapped, for example `es-419` instead of `es-MX` for Latin American Spanish.
+
+!!! note
+    Applies to subtitles saved after this is enabled. Existing files are not renamed.
+
 **Encode Subtitles To UTF-8**
 
 Re-encode all downloaded subtitles to UTF-8 encoding.
@@ -238,6 +245,13 @@ Extend Whisper fallback to manual searches from the Wanted menu.
 !!! warning
     Can significantly increase processing time for single searches.
 
+**Use Whisper as Fallback for Searches Triggered by Imports**
+
+Also use Whisper fallback for the subtitle search that a Sonarr or Radarr webhook triggers when a file is imported.
+
+!!! note
+    Searches queued by the SignalR sync are not affected. Other providers often have nothing yet right after a release, so Whisper may be used where waiting a few hours would have found a human-made subtitle. The processing-time warnings above apply here too.
+
 ### Sub-Zero Subtitle Content Modifications
 
 Automatically fix and enhance downloaded subtitles. Modifications happen immediately after download:
@@ -315,7 +329,7 @@ Reverse punctuation in right-to-left (RTL) language subtitles:
 
 ### Audio Synchronization
 
-Automatic timing alignment using ffsubsync (machine learning-based synchronization).
+Automatic timing alignment using the synchronization engine selected below: ffsubsync (machine learning-based synchronization) or LAPSE.
 
 **Enable Automatic Subtitles Audio Synchronization**
 
@@ -323,6 +337,29 @@ Automatically sync subtitle timing to audio after download.
 
 !!! warning
     Significantly increases processing time (can take minutes per subtitle). Disable if system is slow or has limited resources.
+
+**Concurrent Syncs**
+
+Maximum number of subtitle synchronizations (automatic or manual) running at the same time. Options range from 1 up to your CPU core count. Each sync runs in its own process: ffsubsync uses one CPU core and LAPSE up to eight. Synchronizations also count toward the Concurrent Jobs limit in Application settings.
+
+- **Default**: 1
+
+**Synchronization Engine**
+
+Engine used for automatic and manual synchronization:
+
+- **ffsubsync** (default): Uses the options in the sections below.
+- **LAPSE**: Checks every sync itself and only writes the results it is sure about.
+
+**LAPSE URL** (LAPSE engine only)
+
+URL of the LAPSE container, for Docker (for example `http://lapse:8080`). The container needs your media mounted at the same paths as in Bazarr. When set, the executable path below is not used.
+
+**LAPSE Executable Path** (LAPSE engine only)
+
+Full path to the `lapse` executable. Leave empty to look for it in PATH. If LAPSE can't be reached, ffsubsync is used instead.
+
+Use **Test Connection** to check the URL or executable. See [Installing LAPSE for Bazarr](https://github.com/Schwponaco-org/lapse/blob/main/docs/bazarr.md).
 
 **Series Score Threshold For Audio Sync**
 
@@ -351,6 +388,8 @@ Use the show/movie's original language audio track (from Sonarr/Radarr metadata)
     - **Benefit**: Accurate syncing for original language audio
     - **Fallback**: Uses default audio track if original language not available
 
+The options from **Do Not Fix Framerate Mismatch** through **Generate Debug File Instead of Synchronizing** are specific to ffsubsync. They are hidden when LAPSE is selected.
+
 **Do Not Fix Framerate Mismatch**
 
 Skip framerate correction during synchronization.
@@ -360,10 +399,22 @@ Skip framerate correction during synchronization.
 
 **Golden-Section Search**
 
-Use advanced mathematical search to find optimal framerate ratio.
+Use advanced mathematical search to find optimal framerate ratio. Only shown when **Do Not Fix Framerate Mismatch** is off.
 
 !!! note
     Better results for framerate-mismatched content but slower processing.
+
+**Max Framerate Deviation**
+
+Maximum framerate deviation allowed. Prevents extreme stretch factors that indicate failed synchronization.
+
+- **Options**: 0.05 (5%), 0.1 (10%), 0.15 (15%), 0.2 (20%), 0.3 (30%)
+
+**Quality Checks**
+
+**Minimum Quality Score**: Minimum alignment score required to accept a synchronization result. Options range from 0.0 (reject only anti-correlated results) to 1.0 (strict). The score is not normalized, so only its sign is meaningful: the default of 0 rejects anti-correlated (clearly wrong) alignments.
+
+**Quality Max Offset Seconds**: Alignments suggesting a larger offset than this are rejected and the original subtitles are left untouched. Options range from 5 to 600 seconds.
 
 **Max Offset Seconds**
 

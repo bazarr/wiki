@@ -68,20 +68,36 @@ Create custom language mappings to accept subtitles reported as one language as 
 
 Create and manage language profiles that define automatic subtitle selection rules.
 
-Each profile consists of:
+Profiles are listed as cards. Select **New** to create a profile, or select a profile to edit it. Changes are staged until you save the settings.
+
+### Profile Types
+
+- **Enhanced**: Created by **New**. Supports requirement groups, a stopping rule, and per-language audio conditions.
+- **Basic**: Profiles created in earlier versions keep their type. They use a flat list of languages with one cutoff and do not show the stopping-rule options.
+
+### Profile Settings
 
 1. **Profile Name**: A descriptive name (e.g., "English + French", "Spanish Only")
 
-2. **Languages**: The languages to include. For each language, configure:
-    - **Forced Subtitles**: Include forced subtitles (subtitles appearing when characters speak foreign languages or for text in scenes)
-    - **Hearing Impaired (HI)**: Include hearing-impaired subtitles for accessibility
-    - **Exclude Audio**: Don't download subtitles for this language if the audio matches it
+2. **Requirements**: Each requirement is either one language or a group of languages:
+    - **All languages**: Every language in the group must be found.
+    - **Any language**: Any single language in the group is enough.
 
-3. **Cutoff Language**: (Optional) Stop searching other languages once this language is found
+3. **Subtitle Type**: For each language, choose one of:
+    - **Full subtitles · hearing-impaired allowed**
+    - **Hearing-impaired required**
+    - **Exclude hearing-impaired**
+    - **Forced subtitles · foreign dialogue only**
+
+4. **Search Only When**: For each language, choose whether it is always searched, only when a matching audio track is present, or only when no matching audio track is present.
+
+5. **Stopping Rule** (enhanced profiles): Choose **Keep searching for all unmet requirements**, or **When any requirement is satisfied**. Then use the stop action on a requirement to mark it as the one that ends the search.
+
+6. **Advanced Settings**: Optional **Tag**, **Must contain**, **Must not contain**, and **Use original format**.
 
 !!! example
 
-    - Profile: `English, Dutch, German, French` with cutoff `Dutch`
+    - Basic profile: `English, Dutch, German, French` with cutoff `Dutch`
     - If Dutch found → Download Dutch and stop searching
     - If Dutch not found → Continue searching German and French
     - English only downloaded if nothing else matches

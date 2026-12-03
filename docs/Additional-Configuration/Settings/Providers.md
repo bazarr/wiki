@@ -43,6 +43,7 @@ Choose which translation service to use:
 - **Google Translate**: Free, good quality
 - **Gemini**: Google's advanced AI model
 - **Lingarr**: Self-hosted translation service
+- **OpenAI-compatible API**: Any server that implements the OpenAI API, such as a local Ollama or LM Studio instance
 
 ### Google Translate
 
@@ -87,6 +88,50 @@ Base URL of your Lingarr instance (e.g., `http://localhost:9876`)
 **Lingarr API Key** (optional)
 
 API key for authentication if your Lingarr requires it.
+
+**Request Timeout (seconds)**
+
+Maximum time Bazarr waits for Lingarr to translate a whole subtitle file. Increase it for slow models.
+
+- **Default**: 1920 (32 minutes)
+
+### OpenAI-Compatible API Configuration
+
+**OpenAI-Compatible API Base URL**
+
+The OpenAI API root of your server, for example `http://127.0.0.1:11434/v1`. A bare host is also treated as the `/v1` API root.
+
+**Model**
+
+Name of the model to use on that server.
+
+**API Key** (optional)
+
+API key for authentication if your server requires one.
+
+**Batch Size**
+
+Number of subtitle lines sent per request. Minimum 1.
+
+**Request Timeout (seconds)**
+
+Maximum time Bazarr waits for a request to complete. Minimum 1.
+
+**Test Connection**
+
+Sends one English-to-French translation using the current values. The button is available once the base URL and model are set. The test does not save the values.
+
+### Translation Fallback
+
+**When the requested language is unavailable, download and translate a fallback subtitle**
+
+When enabled, Bazarr downloads a subtitle in a fallback language and translates it with the selected translator. The result is saved as a separate target-language subtitle.
+
+**Fallback Source Language (ISO 639-1)**
+
+Language of the subtitle to translate from.
+
+- **Default**: `en`
 
 ---
 
