@@ -114,4 +114,4 @@ For series, Bazarr resolves the series first, then looks up the specific episode
 
 - [Webhooks Configuration](Webhooks.md)
 - [Performance Tuning](Performance-Tuning.md)
-- [Settings Reference](Settings.md)
+- [Settings Reference](Settings/Integrations.md)

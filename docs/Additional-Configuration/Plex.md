@@ -252,4 +252,4 @@ If automatic migration fails:
 
 - [Webhooks Configuration](Webhooks.md)
 - [Performance Tuning](Performance-Tuning.md)
-- [Settings Reference](Settings.md)
+- [Settings Reference](Settings/Integrations.md)
