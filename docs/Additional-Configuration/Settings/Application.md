@@ -15,6 +15,9 @@ Core configuration for Bazarr's network interface and basic operation.
 
 Specifies which network interface Bazarr should listen on.
 
+!!! tip
+    Use `*` to listen on every available IP address (recommended). If running inside a Docker container, `*` is the recommended value.
+
 **Allowed Hosts**
 
 Host names Bazarr answers to, for example `bazarr.lan` or `.example.lan` for a domain and its subdomains. Requests for other host names get `400 Bad Request`. The listen address is always included.
@@ -23,9 +26,6 @@ Host names Bazarr answers to, for example `bazarr.lan` or `.example.lan` for a d
 
 !!! warning
     An empty list accepts any host name, which leaves Bazarr open to DNS rebinding attacks. Bazarr reports this as a health issue. Add the host names you use to reach Bazarr.
-
-!!! tip
-    Use `*` to listen on every available IP address (recommended). If running inside a Docker container, `*` is the recommended value.
 
 **Port**
 
