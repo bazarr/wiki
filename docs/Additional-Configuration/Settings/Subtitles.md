@@ -37,7 +37,7 @@ File extension used for hearing-impaired subtitles:
 Write subtitles with UN M.49 region tags where one is mapped, for example `es-419` instead of `es-MX` for Latin American Spanish.
 
 !!! note
-    Applies to subtitles saved after this is enabled. Existing files are not renamed.
+    Applies to subtitles saved after this is enabled, including translated subtitles. Existing files are not renamed.
 
 **Encode Subtitles To UTF-8**
 

@@ -100,6 +100,24 @@ Allow third-party applications to make cross-origin requests to Bazarr. When dis
 !!! caution
     Requires a restart of Bazarr when changed. Only enable if you understand the security implications.
 
+**Trusted Networks**
+
+IP addresses or CIDR networks of your reverse proxies, for example `172.17.0.0/16` for the Docker bridge network or `192.168.1.10` for a single host. Add them when a proxy such as Caddy or Nginx terminates HTTPS in front of Bazarr.
+
+- **Default**: empty
+- **Valid Values**: IP addresses, CIDR networks, or `*`
+
+A trusted network can set `X-Forwarded-Proto`, which makes HTTPS work, and `X-Forwarded-For`, so login attempts are throttled per real client. Forwarded headers from other addresses are ignored.
+
+!!! tip
+    If the browser uses HTTPS but Bazarr reports a "Reverse proxy scheme not applied" health issue, add your proxy's address here.
+
+!!! warning
+    Enter `*` only if the proxy address cannot be pinned. Any client can then set its own `X-Forwarded-For` and bypass login throttling.
+
+!!! note
+    Leave this empty if you don't use a reverse proxy. Bazarr then accepts `X-Forwarded-Proto` from any client and logs a warning. Changes apply without a restart.
+
 ---
 
 ## Jobs Manager
