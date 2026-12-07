@@ -455,33 +455,33 @@ Only post-process movie subtitles scoring **below** this threshold.
 
 The script or binary to execute. Available variables include:
 
-| Variable                         | Description                                        |
-|----------------------------------|----------------------------------------------------|
-| `{directory}`                    | Full path of episode/movie file parent directory   |
-| `{episode}`                      | Full path of episode/movie file                    |
-| `{episode_name}`                 | Filename without directory or extension            |
-| `{subtitles}`                    | Full path of the subtitles file                    |
-| `{subtitles_language}`           | Language of subtitles (may include :hi or :forced) |
-| `{subtitles_language_code2}`     | 2-letter language code (e.g., `en`, `en:hi`)       |
-| `{subtitles_language_code2_dot}` | 2-letter code with dot separator (e.g., `en.hi`)   |
-| `{subtitles_language_code3}`     | 3-letter language code (e.g., `eng`)               |
-| `{subtitles_language_code3_dot}` | 3-letter code with dot separator                   |
-| `{episode_language}`             | Audio language of the media file                   |
-| `{episode_language_code2}`       | 2-letter audio language code                       |
-| `{episode_language_code3}`       | 3-letter audio language code                       |
-| `{score}`                        | Subtitle quality score                             |
-| `{subtitle_id}`                  | Provider ID of the subtitle                        |
-| `{provider}`                     | Provider that supplied the subtitle                |
-| `{uploader}`                     | Uploader of the subtitle file                      |
-| `{release_info}`                 | Release info for the subtitle file                 |
-| `{series_id}`                    | Sonarr series ID (empty for movies)                |
-| `{episode_id}`                   | Sonarr episode ID or Radarr movie ID               |
+| Variable                           | Description                                        |
+|------------------------------------|----------------------------------------------------|
+| `{{directory}}`                    | Full path of episode/movie file parent directory   |
+| `{{episode}}`                      | Full path of episode/movie file                    |
+| `{{episode_name}}`                 | Filename without directory or extension            |
+| `{{subtitles}}`                    | Full path of the subtitles file                    |
+| `{{subtitles_language}}`           | Language of subtitles (may include :hi or :forced) |
+| `{{subtitles_language_code2}}`     | 2-letter language code (e.g., `en`, `en:hi`)       |
+| `{{subtitles_language_code2_dot}}` | 2-letter code with dot separator (e.g., `en.hi`)   |
+| `{{subtitles_language_code3}}`     | 3-letter language code (e.g., `eng`)               |
+| `{{subtitles_language_code3_dot}}` | 3-letter code with dot separator                   |
+| `{{episode_language}}`             | Audio language of the media file                   |
+| `{{episode_language_code2}}`       | 2-letter audio language code                       |
+| `{{episode_language_code3}}`       | 3-letter audio language code                       |
+| `{{score}}`                        | Subtitle quality score                             |
+| `{{subtitle_id}}`                  | Provider ID of the subtitle                        |
+| `{{provider}}`                     | Provider that supplied the subtitle                |
+| `{{uploader}}`                     | Uploader of the subtitle file                      |
+| `{{release_info}}`                 | Release info for the subtitle file                 |
+| `{{series_id}}`                    | Sonarr series ID (empty for movies)                |
+| `{{episode_id}}`                   | Sonarr episode ID or Radarr movie ID               |
 
 !!! example
 
     ```bash
-    python /scripts/fix_subtitles.py "{subtitles}" "{episode_language_code2}"
-    bash /usr/local/bin/post-process.sh "{subtitles}" "{episode}"
+    python /scripts/fix_subtitles.py "{{subtitles}}" "{{episode_language_code2}}"
+    bash /usr/local/bin/post-process.sh "{{subtitles}}" "{{episode}}"
     ```
 
 <!-- -->
