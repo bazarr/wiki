@@ -455,8 +455,8 @@ Only post-process movie subtitles scoring **below** this threshold.
 
 The script or binary to execute. Available variables include:
 
-| Variable                         | Description                                        |
-|----------------------------------|----------------------------------------------------|
+| Variable                           | Description                                        |
+|------------------------------------|----------------------------------------------------|
 | `{{directory}}`                    | Full path of episode/movie file parent directory   |
 | `{{episode}}`                      | Full path of episode/movie file                    |
 | `{{episode_name}}`                 | Filename without directory or extension            |
