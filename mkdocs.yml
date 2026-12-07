@@ -1,7 +1,7 @@
 site_name: Bazarr Wiki
 site_description: Wiki for Bazarr, Bazarr is a companion application to Sonarr and Radarr that manages and downloads subtitles based on your requirements.
 site_author: TRaSH
-site_url: http://wiki.bazarr.media/
+site_url: https://wiki.bazarr.media/
 
 repo_url: https://github.com/bazarr/wiki
 repo_name: bazarr/wiki
@@ -15,7 +15,7 @@ extra:
   manifest: manifest.webmanifest
   social:
     - icon: fontawesome/brands/discord
-      link: http://wiki.bazarr.media/discord
+      link: https://wiki.bazarr.media/discord
     - icon: fontawesome/brands/square-github
       link: https://github.com/morpheus65535/bazarr
 
@@ -55,6 +55,18 @@ plugins:
         Installation.md: Getting-Started/Installation/index.md
         Cloud.md: Additional-Configuration/Performance-Tuning.md
         stats.md: bazarr-stats.md
+        Additional/asking-for-help.md: Troubleshooting/Asking-for-help-or-report-a-problem.md
+        Additional/faq.md: Troubleshooting/FAQ.md
+        Additional/open-subtitles-migration.md: Troubleshooting/OpenSubtitles-migration.md
+        Additional/settings.md: Additional-Configuration/Settings/Application.md
+        Additional-Configuration/Settings.md: Additional-Configuration/Settings/Application.md
+        Additional-Configuration/Settings2.md: Additional-Configuration/Settings/Application.md
+        Getting-Started/Installation/docker.md: Getting-Started/Installation/Docker/docker.md
+        Getting-Started/Installation/freebsd.md: Getting-Started/Installation/FreeBSD/freebsd.md
+        Getting-Started/Installation/linux.md: Getting-Started/Installation/Linux/linux.md
+        Getting-Started/Installation/macos.md: Getting-Started/Installation/MacOS/macos.md
+        Getting-Started/Installation/synology.md: Getting-Started/Installation/Synology/synology.md
+        Getting-Started/Installation/windows.md: Getting-Started/Installation/Windows/installer.md
 
 theme:
   name: material
