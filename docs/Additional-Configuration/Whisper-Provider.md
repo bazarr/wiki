@@ -2,7 +2,7 @@
 
 Bazarr's Whisper provider generates subtitles from a file's own audio when no provider has them. Bazarr extracts the audio and sends it to a speech-recognition server running [OpenAI Whisper](https://github.com/openai/whisper) models, which sends back a finished subtitle.
 
-The recommended server is [Subgen](https://github.com/McCloudS/subgen). Any server that speaks the same API as [whisper-asr-webservice](https://github.com/ahmetoner/whisper-asr-webservice) (an `/asr` and a `/detect-language` endpoint) also works; see [Other compatible servers](#other-compatible-servers).
+Any server that speaks the [whisper-asr-webservice](https://github.com/ahmetoner/whisper-asr-webservice) API (an `/asr` and a `/detect-language` endpoint) works. This page uses [Subgen](https://github.com/McCloudS/subgen) for its setup examples; see [Compatible servers](#compatible-servers) for the others.
 
 Note: Whisper can **transcribe** many languages, but it can only **translate** into English. It cannot translate into other languages.
 
@@ -14,11 +14,25 @@ The minimum score must be lowered if you want Whisper subtitles to be "downloade
 
 These scores are fixed because Whisper always matches only `series` + `season` + `episode` for episodes and `title` for movies (see the `get_matches` method in [whisperai.py](https://github.com/morpheus65535/bazarr/blob/master/custom_libs/subliminal_patch/providers/whisperai.py)), against the point values defined in [score.py](https://github.com/morpheus65535/bazarr/blob/master/custom_libs/subliminal_patch/score.py). The score may be 1 higher (221/360 or 61/180) if your language profile's hearing impaired preference matches the subtitle.
 
-## Subgen
+## Compatible servers
 
-[Subgen](https://github.com/McCloudS/subgen) runs Whisper through [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and turns the result into subtitles meant to be read: lines wrapped at 42 characters, cues paced like professional subtitles, and filtering of the text Whisper tends to invent over music and silence ("Thank you for watching", looping phrases, fake credits). It runs on NVIDIA GPUs, Intel and AMD GPUs (including integrated graphics), and plain CPUs, on amd64 and arm64.
+| Server | Hardware | Translate to English | Subtitle output |
+|---|---|---|---|
+| [Subgen](https://github.com/McCloudS/subgen) | NVIDIA, Intel/AMD GPUs (Vulkan), CPU | Yes | Wraps and paces lines, filters text invented over music and silence |
+| [whisper-asr-webservice](https://github.com/ahmetoner/whisper-asr-webservice) | NVIDIA, CPU | Yes | Whisper's segments as they come |
+| [wavo](https://github.com/vladkens/wavo) | Intel/AMD GPUs (Vulkan), CPU | No | See its README |
 
-See the [Subgen README](https://github.com/McCloudS/subgen/blob/main/README.md) for every setting. The minimum for Bazarr is below.
+### whisper-asr-webservice
+
+[whisper-asr-webservice](https://github.com/ahmetoner/whisper-asr-webservice) is the server this API comes from. It runs `openai_whisper` or `faster_whisper` on NVIDIA GPUs or the CPU.
+
+### wavo
+
+[wavo](https://github.com/vladkens/wavo) speaks the same API. It runs Parakeet and Whisper models on Intel and AMD GPUs through Vulkan, or on the CPU, so it fits mini PCs and NAS boxes without an NVIDIA card. It only transcribes: keep the audio's own language in your language profile, as translation to English is not supported. See [its setup for Bazarr](https://github.com/vladkens/wavo#-subtitles-with-bazarr).
+
+## Subgen setup
+
+[Subgen](https://github.com/McCloudS/subgen) runs Whisper through [whisper.cpp](https://github.com/ggml-org/whisper.cpp). See the [Subgen README](https://github.com/McCloudS/subgen/blob/main/README.md) for every setting. The minimum for Bazarr is below.
 
 ### Choosing an image
 
@@ -125,16 +139,6 @@ In **Settings > Providers**, add **Whisper** and set:
 ![img.png](images/whisper_config.png)
 
 Whisper subtitles are already timed from the audio. If you use Bazarr's automatic audio synchronization, exclude the `whisperai` provider from it, or the sync can make them worse.
-
-## Other compatible servers
-
-### whisper-asr-webservice
-
-[whisper-asr-webservice](https://github.com/ahmetoner/whisper-asr-webservice) is the original server this API comes from. It runs `openai_whisper` or `faster_whisper` on NVIDIA GPUs or the CPU. It returns Whisper's raw segments without the subtitle formatting and filtering described above.
-
-### wavo
-
-[wavo](https://github.com/vladkens/wavo) speaks the same API. It runs Parakeet and Whisper models on Intel and AMD GPUs through Vulkan, or on the CPU, so it fits mini PCs and NAS boxes without an NVIDIA card. It only transcribes: keep the audio's own language in your language profile, as translation to English is not supported. See [its setup for Bazarr](https://github.com/vladkens/wavo#-subtitles-with-bazarr).
 
 ## Troubleshooting
 
