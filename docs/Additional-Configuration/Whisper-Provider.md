@@ -19,16 +19,16 @@ These scores are fixed because Whisper always matches only `series` + `season` +
 | Server | Hardware | Translate to English | Subtitle output |
 |---|---|---|---|
 | [Subgen](https://github.com/McCloudS/subgen) | NVIDIA, Intel/AMD GPUs (Vulkan), CPU | Yes | Wraps and paces lines, filters text invented over music and silence |
-| [whisper-asr-webservice](https://github.com/ahmetoner/whisper-asr-webservice) | NVIDIA, CPU | Yes | Whisper's segments as they come |
 | [wavo](https://github.com/vladkens/wavo) | Intel/AMD GPUs (Vulkan), CPU | No | See its README |
-
-### whisper-asr-webservice
-
-[whisper-asr-webservice](https://github.com/ahmetoner/whisper-asr-webservice) is the server this API comes from. It runs `openai_whisper` or `faster_whisper` on NVIDIA GPUs or the CPU.
+| [whisper-asr-webservice](https://github.com/ahmetoner/whisper-asr-webservice) | NVIDIA, CPU | Yes | Whisper's segments as they come |
 
 ### wavo
 
 [wavo](https://github.com/vladkens/wavo) speaks the same API. It runs Parakeet and Whisper models on Intel and AMD GPUs through Vulkan, or on the CPU, so it fits mini PCs and NAS boxes without an NVIDIA card. It only transcribes: keep the audio's own language in your language profile, as translation to English is not supported. See [its setup for Bazarr](https://github.com/vladkens/wavo#-subtitles-with-bazarr).
+
+### whisper-asr-webservice
+
+[whisper-asr-webservice](https://github.com/ahmetoner/whisper-asr-webservice) is the server this API comes from. It runs `openai_whisper` or `faster_whisper` on NVIDIA GPUs or the CPU.
 
 ## Subgen setup
 
