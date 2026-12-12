@@ -17,7 +17,7 @@ These scores are fixed because Whisper always matches only `series` + `season` +
 ## Compatible servers
 
 | Server | Hardware | Translate to English | Subtitle output |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | [Subgen](https://github.com/McCloudS/subgen) | NVIDIA, Intel/AMD GPUs (Vulkan), CPU | Yes | Wraps and paces lines, filters text invented over music and silence |
 | [wavo](https://github.com/vladkens/wavo) | Intel/AMD GPUs (Vulkan), CPU | No | See its README |
 | [whisper-asr-webservice](https://github.com/ahmetoner/whisper-asr-webservice) | NVIDIA, CPU | Yes | Whisper's segments as they come |
@@ -37,7 +37,7 @@ These scores are fixed because Whisper always matches only `series` + `season` +
 ### Choosing an image
 
 | Image | Hardware | Pass the GPU with |
-|---|---|---|
+| --- | --- | --- |
 | `mccloud/subgen:latest` (also `:cuda`) | NVIDIA, GTX 10xx / Pascal and newer | `--gpus all` |
 | `mccloud/subgen:vulkan` | Intel iGPU/Arc, AMD GPUs and APUs | `--device /dev/dri` |
 | `mccloud/subgen:cpu` | No GPU | |
@@ -61,64 +61,60 @@ Subgen doesn't need your media folders for Bazarr: Bazarr sends the audio over H
 
 ```yaml
 services:
-  subgen:
-    image: mccloud/subgen:latest
-    container_name: subgen
-    ports:
-      - 9000:9000
-    volumes:
-      - /path/to/subgen/models:/subgen/models
-    environment:
-      WHISPER_MODEL: large-v3-turbo-q5_0
-      CONCURRENT_TRANSCRIPTIONS: 1
-      TRANSCRIBE_OR_TRANSLATE: transcribe
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: 1
-              capabilities:
-                - gpu
-    restart: unless-stopped
+    subgen:
+        image: mccloud/subgen:latest
+        container_name: subgen
+        ports:
+            - 9000:9000
+        volumes:
+            - /path/to/subgen/models:/subgen/models
+        environment:
+            WHISPER_MODEL: large-v3-turbo-q5_0
+            CONCURRENT_TRANSCRIPTIONS: 1
+            TRANSCRIBE_OR_TRANSLATE: transcribe
+        deploy:
+            resources:
+                reservations:
+                    devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+        restart: unless-stopped
 ```
 
 #### Intel or AMD GPU
 
 ```yaml
 services:
-  subgen:
-    image: mccloud/subgen:vulkan
-    container_name: subgen
-    ports:
-      - 9000:9000
-    volumes:
-      - /path/to/subgen/models:/subgen/models
-    devices:
-      - /dev/dri:/dev/dri
-    environment:
-      WHISPER_MODEL: large-v3-turbo-q5_0
-      CONCURRENT_TRANSCRIPTIONS: 1
-      TRANSCRIBE_OR_TRANSLATE: transcribe
-    restart: unless-stopped
+    subgen:
+        image: mccloud/subgen:vulkan
+        container_name: subgen
+        ports:
+            - 9000:9000
+        volumes:
+            - /path/to/subgen/models:/subgen/models
+        devices:
+            - /dev/dri:/dev/dri
+        environment:
+            WHISPER_MODEL: large-v3-turbo-q5_0
+            CONCURRENT_TRANSCRIPTIONS: 1
+            TRANSCRIBE_OR_TRANSLATE: transcribe
+        restart: unless-stopped
 ```
 
 #### CPU
 
 ```yaml
 services:
-  subgen:
-    image: mccloud/subgen:cpu
-    container_name: subgen
-    ports:
-      - 9000:9000
-    volumes:
-      - /path/to/subgen/models:/subgen/models
-    environment:
-      WHISPER_MODEL: medium
-      CONCURRENT_TRANSCRIPTIONS: 1
-      TRANSCRIBE_OR_TRANSLATE: transcribe
-    restart: unless-stopped
+    subgen:
+        image: mccloud/subgen:cpu
+        container_name: subgen
+        ports:
+            - 9000:9000
+        volumes:
+            - /path/to/subgen/models:/subgen/models
+        environment:
+            WHISPER_MODEL: medium
+            CONCURRENT_TRANSCRIPTIONS: 1
+            TRANSCRIBE_OR_TRANSLATE: transcribe
+        restart: unless-stopped
 ```
 
 ### Docker on Windows
