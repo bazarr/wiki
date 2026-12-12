@@ -1,100 +1,103 @@
 # Whisper Provider Setup
 
-Note: Whisper is capable of **transcribing** many languages, but can only **translate** a language into English. It does not support translating to other languages.
+Bazarr's Whisper provider generates subtitles from a file's own audio when no provider has them. Bazarr extracts the audio and sends it to a speech-recognition server running [OpenAI Whisper](https://github.com/openai/whisper) models, which sends back a finished subtitle.
 
-Whisper (based on [OpenAI Whisper](https://github.com/openai/whisper)) uses a neural network powered by your CPU or NVIDIA graphics card to generate subtitles for your media.
+The recommended server is [Subgen](https://github.com/McCloudS/subgen). Any server that speaks the same API as [whisper-asr-webservice](https://github.com/ahmetoner/whisper-asr-webservice) (an `/asr` and a `/detect-language` endpoint) also works; see [Other compatible servers](#other-compatible-servers).
 
-Whisper supports transcribing in many languages as well as translating from a language to English. The provider works best when it knows the audio language ahead of time. Make sure the 'Deep analyze media file to get audio tracks language' option is enabled to ensure the best results.
+Note: Whisper can **transcribe** many languages, but it can only **translate** into English. It cannot translate into other languages.
 
-Minimum score must be lowered if you want whisper generated subtitles to be automatically "downloaded" because they have a fixed score which is 220/360 (~61%) for episodes and 60/180 (~33%) for movies.
+The provider works best when Bazarr knows the audio language ahead of time. Turn on **Deep analyze media file to get audio tracks language** for the best results.
 
-These scores are fixed because Whisper always matches only `series` + `season` + `episode` for episodes and `title` for movies (see [morpheus65535:bazarr/custom_libs/subliminal_patch/providers/whisperai.py](https://github.com/morpheus65535/bazarr/blob/master/custom_libs/subliminal_patch/providers/whisperai.py) the `get_matches` method), against the point values defined in [morpheus65535:bazarr/custom_libs/subliminal_patch/providers/whisperai.py](https://github.com/morpheus65535/bazarr/blob/master/custom_libs/subliminal_patch/score.py). The score may be +1 higher (221/360 or 61/180) if your language profile's hearing impaired preference matches the subtitle.
+## Scores
 
-## whisper-asr-webservice [SubGen]
+The minimum score must be lowered if you want Whisper subtitles to be "downloaded" automatically, because they have a fixed score: 220/360 (~61%) for episodes and 60/180 (~33%) for movies.
 
-Bazarr's Whisper provider communicates with [SubGen](https://github.com/McCloudS/subgen?tab=readme-ov-file#docker). Refer to its [documentation](https://github.com/McCloudS/subgen/blob/main/README.md) for more assistance in setting it up.
+These scores are fixed because Whisper always matches only `series` + `season` + `episode` for episodes and `title` for movies (see the `get_matches` method in [whisperai.py](https://github.com/morpheus65535/bazarr/blob/master/custom_libs/subliminal_patch/providers/whisperai.py)), against the point values defined in [score.py](https://github.com/morpheus65535/bazarr/blob/master/custom_libs/subliminal_patch/score.py). The score may be 1 higher (221/360 or 61/180) if your language profile's hearing impaired preference matches the subtitle.
 
-## Choosing a Model
+## Subgen
 
-Larger models are more accurate but take longer to run. Choose the largest model you are comfortable with and your CPU/GPU is capable of running.
+[Subgen](https://github.com/McCloudS/subgen) runs Whisper through [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and turns the result into subtitles meant to be read: lines wrapped at 42 characters, cues paced like professional subtitles, and filtering of the text Whisper tends to invent over music and silence ("Thank you for watching", looping phrases, fake credits). It runs on NVIDIA GPUs, Intel and AMD GPUs (including integrated graphics), and plain CPUs, on amd64 and arm64.
 
-Available ASR_MODELs are `tiny`, `base`, `small`, `medium`, `large` (only OpenAI Whisper), `large-v1`, `large-v2` and `large-v3` (only OpenAI Whisper for now).
+See the [Subgen README](https://github.com/McCloudS/subgen/blob/main/README.md) for every setting. The minimum for Bazarr is below.
 
-## Choosing a backend
+### Choosing an image
 
-whisper-asr-webservice supports multiple backends. Currently, there are two available options:
+| Image | Hardware | Pass the GPU with |
+|---|---|---|
+| `mccloud/subgen:latest` (also `:cuda`) | NVIDIA, GTX 10xx / Pascal and newer | `--gpus all` |
+| `mccloud/subgen:vulkan` | Intel iGPU/Arc, AMD GPUs and APUs | `--device /dev/dri` |
+| `mccloud/subgen:cpu` | No GPU | |
+| `mccloud/subgen:jetson` | NVIDIA Jetson Orin / Thor | see the Subgen README |
 
-* [openai_whisper](https://github.com/openai/whisper) (original implementation)
-* [faster_whisper](https://github.com/SYSTRAN/faster-whisper)
+### Choosing a model
 
-## Docker Installation
+Larger models are more accurate but slower. Set `WHISPER_MODEL`:
 
-The complete Docker Compose file can be found [here](https://github.com/McCloudS/subgen/blob/main/docker-compose.yml).
+* `large-v3-turbo` is the best balance on a GPU. Its quantized version `large-v3-turbo-q5_0` needs about 1 GB of video memory.
+* `large-v3-turbo` can't translate. If you translate to English (`TRANSCRIBE_OR_TRANSLATE=translate`), use `large-v3` (or `large-v3-q5_0`).
+* On a CPU, `medium` (the default) or smaller is more practical.
 
-### Prerequsites for the below examples
+The model downloads on first start to `/subgen/models`, so map that folder to keep it between updates. See [Choosing a model](https://github.com/McCloudS/subgen#-choosing-a-model) in the Subgen README for the full list.
 
-#### cache dir for the models
+### Docker Compose
 
-```bash
-mkdir -p {subgenai_data_folder}/models
-```
+Subgen doesn't need your media folders for Bazarr: Bazarr sends the audio over HTTP.
 
-#### .env file
-
-```yaml
-subgenai_data_folder=/path/to/your/subgen
-```
-
-#### subgen.env file
-
-```yaml
-WHISPER_MODEL=medium
-WHISPER_THREADS=4
-WEBHOOKPORT=9000
-TRANSCRIBE_DEVICE=cuda
-DEBUG=True
-CLEAR_VRAM_ON_COMPLETE=True
-APPEND=False
-TRANSCRIBE_OR_TRANSLATE=transcribe
-NAMESUBLANG=ai
-```
-
-### GPU (recommended)
+#### NVIDIA
 
 ```yaml
 --8<-- "includes/Additional-Configuration/whisper-gpu.yml"
 ```
 
-### CPU
+#### Intel or AMD GPU
+
+```yaml
+--8<-- "includes/Additional-Configuration/whisper-vulkan.yml"
+```
+
+#### CPU
 
 ```yaml
 --8<-- "includes/Additional-Configuration/whisper-cpu.yml"
 ```
 
-## Docker on Windows
+### Docker on Windows
 
-You can run the ASR container on your Windows PC. This is especially useful if its your only way to get access to a powerful GPU. Follow [these instructions](https://docs.docker.com/desktop/wsl/) for more information.
+You can run Subgen on a Windows PC, which is useful if that's where your GPU is. Follow [Docker's WSL instructions](https://docs.docker.com/desktop/wsl/).
 
-## Other compatible servers
+### Optional: fix early subtitles on files with an audio offset
 
-### wavo
-
-[wavo](https://github.com/vladkens/wavo) speaks the same API as whisper-asr-webservice. It runs Parakeet and Whisper models on Intel and AMD GPUs through Vulkan, or on the CPU, so it fits mini PCs and NAS boxes without an NVIDIA card. It only transcribes: keep the audio's own language in your language profile, as translation to English is not supported. See [its setup for Bazarr](https://github.com/vladkens/wavo#-subtitles-with-bazarr).
+Some files (often Amazon WEB-DLs) have audio that starts a few seconds after the video, which makes Whisper's subtitles early by that amount. Subgen corrects this if it can read the video file: mount your media into Subgen at the same paths Bazarr uses, and turn on **Pass video filename to Whisper** in Bazarr's Whisper provider settings.
 
 ## Bazarr Configuration
 
-Change the endpoint to the server you are hosting the Whisper container on (127.0.0.1 if on the same machine), and adjust the timeout if you find it keeps timing out on long movies or TV shows. **The endpoint must start with http://**
+In **Settings > Providers**, add **Whisper** and set:
+
+* **Whisper ASR Docker Endpoint:** the address of your Whisper server, for example `http://192.168.1.10:9000`. Use the server's IP or container name, not `127.0.0.1`, if Bazarr runs in its own container. The endpoint must include `http://` (or `https://` for a server behind a reverse proxy).
+* **Transcription/translation timeout in seconds:** raise it if long movies or episodes time out (CPU servers especially).
 
 ![img.png](images/whisper_config.png)
+
+Whisper subtitles are already timed from the audio. If you use Bazarr's automatic audio synchronization, exclude the `whisperai` provider from it, or the sync can make them worse.
+
+## Other compatible servers
+
+### whisper-asr-webservice
+
+[whisper-asr-webservice](https://github.com/ahmetoner/whisper-asr-webservice) is the original server this API comes from. It runs `openai_whisper` or `faster_whisper` on NVIDIA GPUs or the CPU. It returns Whisper's raw segments without the subtitle formatting and filtering described above.
+
+### wavo
+
+[wavo](https://github.com/vladkens/wavo) speaks the same API. It runs Parakeet and Whisper models on Intel and AMD GPUs through Vulkan, or on the CPU, so it fits mini PCs and NAS boxes without an NVIDIA card. It only transcribes: keep the audio's own language in your language profile, as translation to English is not supported. See [its setup for Bazarr](https://github.com/vladkens/wavo#-subtitles-with-bazarr).
 
 ## Troubleshooting
 
 ### Language detection
 
-When Bazarr doesn't know the language of the media you're trying to get subtitles for, Whisper must guess. It only uses the first 30 seconds of audio in order to detect the language. To ensure best results, use media which has the audio language specified in the file, and make sure the deep analyze option is turned on.
+When Bazarr doesn't know the language of the audio, Whisper must guess from a short clip. Use media with the audio language tagged in the file, and turn on the deep analyze option. Subgen listens past the first 90 seconds by default (`DETECT_LANGUAGE_OFFSET`), so opening themes don't throw the guess off.
 
-Bazarr's implementation of Whisper is still in early stages. If you have any issues, follow these instructions:
+### Getting help
 
-* Enable debug logging
-* Join the Bazarr discord and post your logs, and a description of the problem on the #whisper channel
-* Include an @Alex mention to get my attention
+* Enable debug logging in Bazarr, and set `DEBUG=True` in Subgen.
+* For Subgen problems, open an issue on [Subgen's GitHub](https://github.com/McCloudS/subgen/issues) with both logs.
+* For Bazarr problems, post your logs and a description in the #whisper channel on the Bazarr Discord.
