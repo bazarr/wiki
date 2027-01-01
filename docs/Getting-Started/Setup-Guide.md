@@ -40,7 +40,7 @@ Click on `Enabled`
         **If you don't use a reverse proxy or don't know what it is leave this empty !!!**
 
 1. Enter your Sonarr API key here.
-1. Enable this if your Sonarr instance is exposed trough SSL.
+1. Enable this if your Sonarr instance is exposed through SSL.
 
     !!! info
 
@@ -132,7 +132,7 @@ Click on `Enabled`
         **If you don't use a reverse proxy or don't know what it is leave this empty !!!**
 
 1. Enter your Radarr API key here.
-1. Enable this if your Radarr instance is exposed trough SSL.
+1. Enable this if your Radarr instance is exposed through SSL.
 
     !!! info
 
